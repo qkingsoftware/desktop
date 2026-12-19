@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title>My shitty desk</title>
+    <title>Bram's Desk</title>
 </head>
 <body>
     <header>
-        <h1> Shitty Desk</h1>
-        <p>Just a shitty desk in a language I can't comprehend... </p>
+        <h1>My Hackclub desk!</h1>
+        <p>My own little desk with everything Hackclub has done for me!</p>
+        <p>Hover above a drawer to show the contents! Click on it to pin the drawer!</p>
     </header>
 
     <aside>
@@ -24,41 +25,43 @@
         <section>
             <div class="notebook">
                 <h2>Welcome!</h2>
-                <p>Open all drawers!</p>
+                <p>Please take a look inside each drawer!</p>
+                <p>It's all unique!</p>
             </div>
         </section>    
 
             <div class="drawer" id="top-drawer">
                 <article>
-                    <h2>My drawer ig</h2>
-                    <p>a lot</p>
+                    <h2>Flavortown</h2>
+                    <p>A lot of memories come from that place</p>
                     <ul>
-                        <li>I am not fucking sure what to put here &gt;.&lt;</li>
-                        <li>Something else ig</li>
+                        <li>My first ever YSWS</li>
+                        <li>Greatest community ever!</li>
+                        <li>Made a lot of friends!</li>
                     </ul>
                 </article>
             </div>
 
             <div class="drawer" id="left-drawer">
                 <figure>
-                    <img src="us.png" alt="our drawing">
-                    <figcaption>Bloodmoon pixelart image I found in my downloads folder (credits to vitovgg)</figcaption>
+                    <img src="us.jpg" alt="the first prize I received">
+                    <figcaption>This 3D printer was the first ever prize I received from Hackclub! Got it from flavortown!</figcaption>
                 </figure>
-                <p class="song"><a href="https://open.spotify.com/track/0Puj4YlTm6xNzDDADXHMI9?si=964873e74c8e4aa3" target="_blank" rel="noopener">Song we like</a></p>
             </div>
 
             <div class="drawer" id="right-drawer">
                 <article>
-                    <h2>My drawer ig</h2>
-                    <a href="https://qkingsoftware.xyz"> My unfished portfolio!</a>
+                    <h2>Thanks</h2>
+                    <p>Without Hackclub I could never do things like this.</p>
+                    <p>For example I would have never touched webdev until Adevent had this mission.</p>
                 </article>
             </div>
 
             <div class="drawer" id="bottom-drawer">
                 <article>
-                    <h2>My drawer ig</h2>
+                    <h2>Hackclub my beloved</h2>
                     <blockquote>
-                        CSS isn't fun except when it is.
+                        Why doomscroll while you can also learn something fun!
                     </blockquote>
                 </article>
             </div>
@@ -67,9 +70,30 @@
     <footer>
         <p>Made with pure confusion by Bram</p>
     </footer>
-    <script>
-        console.log("Not supposed to do JS in this tutorial but yeah still doing it")
-        console.log("No that you would consider this like actual JS, im just commenting in the console basically...")
-    </script>
+<script>
+    console.log("Not supposed to do JS in this tutorial but yeah still doing it")
+    console.log("No that you would consider this like actual JS, im just commenting in the console basically...")
+
+    const moves = {
+        'top-drawer': 'translateY(-135px)',
+        'left-drawer': 'translateX(-165px)',
+        'right-drawer': 'translateX(165px)',
+        'bottom-drawer': 'translateY(135px)'
+    };
+
+    document.querySelectorAll('.drawer').forEach(drawer => {
+        drawer.onclick = () => {
+            drawer.style.transform = drawer.style.transform ? '' : moves[drawer.id];
+        };
+    });
+
+const msgs = ["Made with pure confusion by Bram", "Still confused", "Thanks Alisha", "Powered by sleepness nights"];
+let i = 0;
+document.querySelector('footer p').onclick = (e) => {
+    e.target.textContent = msgs[++i % msgs.length];
+};
+
+</script>
+
 </body>
 </html>
