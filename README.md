@@ -12,3 +12,4 @@ Click footer for rotation
 
 I spend like 3 hours coding on this :sob: and that is excluding reading and my testing files.
 
+Deployed on: https://desktop.qkingsoftware.xyz with Cloudflare Pages
